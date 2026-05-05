@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Qalbi Dua | Daily Supplications</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f8f5f0 0%, #ede7dd 100%);
+      font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, 'Roboto', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    /* Main App Container */
+    .app-container {
+      max-width: 720px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Card Panel */
+    .dua-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(0px);
+      border-radius: 2.5rem;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25), 0 4px 12px rgba(0, 0, 0, 0.05);
+      padding: 2rem 1.8rem 2.2rem;
+      transition: all 0.2s ease;
+      border: 1px solid rgba(226, 196, 148, 0.4);
+    }
+
+    /* Header & decorative elements */
+    .header {
+      text-align: center;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    .header h1 {
+      font-size: 1.9rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, #2c3e2f, #8b5e3c);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header h1::before {
+      content: "ﲤ";
+      font-family: 'Segoe UI', system-ui;
+      font-size: 1.8rem;
+      background: none;
+      -webkit-background-clip: unset;
+      color: #b97f44;
+    }
+
+    .sub {
+      font-size: 0.85rem;
+      color: #7b6b4e;
+      background: #f3efea;
+      display: inline-block;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      margin-top: 10px;
+      font-weight: 450;
+      letter-spacing: 0.3px;
+    }
+
+    /* Dua content area */
+    .dua-content {
+      margin: 1.5rem 0 1.8rem;
+      transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    .arabic-text {
+      font-family: 'Noto Naskh Arabic', 'Times New Roman', 'Amiri', 'Traditional Arabic', serif;
+      font-size: 2.1rem;
+      line-height: 1.5;
+      text-align: right;
+      direction: rtl;
+      background: #fefcf7;
+      padding: 1.2rem 1.2rem;
+      border-radius: 2rem;
+      margin-bottom: 1.4rem;
+      color: #1f2a1b;
+      font-weight: 500;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.02), 0 1px 2px rgba(0,0,0,0.03);
+      border: 1px solid #efe2cf;
+      letter-spacing: 0.3px;
+    }
+
+    .translation {
+      font-size: 1.18rem;
+      line-height: 1.45;
+      color: #2c3e2f;
+      margin-bottom: 0.9rem;
+      font-weight: 480;
+      border-left: 4px solid #dbb87c;
+      padding-left: 1rem;
+    }
+
+    .reference {
+      font-size: 0.8rem;
+      color: #9c7e5c;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #faf5ea;
+      padding: 0.3rem 0.9rem;
+      border-radius: 50px;
+      letter-spacing: 0.2px;
+      margin-top: 0.3rem;
+    }
+
+    .reference::before {
+      content: "📖";
+      font-size: 0.75rem;
+    }
+
+    /* counter indicator */
+    .dua-counter {
+      text-align: center;
+      margin: 1rem 0 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #b48b54;
+      background: #fdf8f0;
+      display: inline-block;
+      width: auto;
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      letter-spacing: 0.3px;
+    }
+
+    .counter-wrapper {
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Button */
+    .btn-next {
+      background: linear-gradient(105deg, #2c5e2d 0%, #3c7840 100%);
+      border: none;
+      width: 100%;
+      padding: 1rem 0;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: white;
+      border-radius: 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 6px 14px rgba(46, 87, 42, 0.3);
+      margin-top: 0.8rem;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-next:hover {
+      background: linear-gradient(105deg, #1f4a20, #2c6530);
+      transform: scale(0.97);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-next:active {
+      transform: scale(0.96);
+    }
+
+    /* animation for dua update */
+    .fade-transition {
+      animation: gentleFade 0.32s ease-out;
+    }
+
+    @keyframes gentleFade {
+      0% {
+        opacity: 0.5;
+        transform: translateY(8px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* footer note */
+    .footer-note {
+      text-align: center;
+      font-size: 0.7rem;
+      color: #a68966;
+      margin-top: 1.8rem;
+      font-weight: 400;
+      border-top: 1px dashed #ddd0bd;
+      padding-top: 1.2rem;
+    }
+
+    /* responsive */
+    @media (max-width: 550px) {
+      .dua-card {
+        padding: 1.5rem;
+      }
+      .arabic-text {
+        font-size: 1.6rem;
+        padding: 1rem;
+      }
+      .translation {
+        font-size: 1rem;
+      }
+      .header h1 {
+        font-size: 1.6rem;
+      }
+    }
+
+    /* custom arabic font fallback */
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600&display=swap');
+  </style>
+</head>
+<body>
+<div class="app-container">
+  <div class="dua-card" id="duaCard">
+    <div class="header">
+      <h1> 🌿  الدعاء  ·  Dua</h1>
+      <div class="sub">Supplications for every moment</div>
+    </div>
+
+    <div class="dua-content" id="duaContent">
+      <div class="arabic-text" id="duaArabic">الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا</div>
+      <div class="translation" id="duaTranslation">All praise is for Allah who gave us life after death</div>
+      <div class="reference" id="duaReference">Sahih al-Bukhari</div>
+    </div>
+
+    <div class="counter-wrapper">
+      <div class="dua-counter" id="duaCounter">🤲 Dua 1 of 9</div>
+    </div>
+
+    <button class="btn-next" id="nextDuaBtn">
+      <span>✦</span>  Show another Dua  <span>✦</span>
+    </button>
+    <div class="footer-note">
+      <span>✨ Click the button — receive a new supplication each time</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ----------  Dua Library  ---------- 
+  // Rich collection of authentic daily duas (Arabic, translation, reference)
+  const duasCollection = [
+    {
+      arabic: "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",
+      translation: "All praise is for Allah who gave us life after having taken it, and to Him is the resurrection.",
+      reference: "📚 Sahih al-Bukhari (6312)"
+    },
+    {
+      arabic: "بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+      translation: "In the name of Allah, I place my trust in Allah; there is no power and no might except by Allah.",
+      reference: "📚 Sunan Abi Dawud (5095)"
+    },
+    {
+      arabic: "بِسْمِ اللَّهِ وَلَجْنَا وَبِسْمِ اللَّهِ خَرَجْنَا وَعَلَى اللَّهِ رَبِّنَا تَوَكَّلْنَا",
+      translation: "In the name of Allah we enter, in the name of Allah we leave, and upon our Lord we rely.",
+      reference: "📚 Hisnul Muslim (Dua for entering home)"
+    },
+    {
+      arabic: "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",
+      translation: "In Your name, O Allah, I die and I live.",
+      reference: "📚 Sahih al-Bukhari (6324)"
+    },
+    {
+      arabic: "رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",
+      translation: "My Lord, have mercy on them (my parents) as they raised me when I was small.",
+      reference: "📚 Quran 17:24"
+    },
+    {
+      arabic: "اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",
+      translation: "O Allah, open for me the doors of Your mercy.",
+      reference: "📚 Sahih Muslim (713)"
+    },
+    {
+      arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ",
+      translation: "O Allah, I ask You of Your bounty.",
+      reference: "📚 Sahih Muslim (713)"
+    },
+    {
+      arabic: "الْحَمْدُ لِلَّهِ",
+      translation: "All praise is due to Allah (when sneezing or expressing gratitude).",
+      reference: "📚 Sahih al-Bukhari (6224)"
+    },
+    {
+      arabic: "بِسْمِ اللَّهِ وَعَلَى بَرَكَةِ اللَّهِ",
+      translation: "In the name of Allah and with the blessings of Allah.",
+      reference: "📚 Related from authentic duas (before eating)"
+    }
+  ];
+
+  // Total count
+  const totalDuas = duasCollection.length;
+
+  // DOM elements
+  const duaArabicElem = document.getElementById('duaArabic');
+  const duaTranslationElem = document.getElementById('duaTranslation');
+  const duaReferenceElem = document.getElementById('duaReference');
+  const duaCounterElem = document.getElementById('duaCounter');
+  const nextBtn = document.getElementById('nextDuaBtn');
+  const contentWrapper = document.getElementById('duaContent');
+
+  // State: track current index to avoid repetition (random but not same twice in a row)
+  let currentIndex = -1;   // will be set at start
+
+  // Helper: update UI with animation and data
+  function updateDuaByIndex(index) {
+    if (index < 0 || index >= totalDuas) index = 0;
+    const dua = duasCollection[index];
+    
+    // apply fade animation on content block (re-trigger)
+    if (contentWrapper) {
+      contentWrapper.classList.remove('fade-transition');
+      // force reflow to restart animation
+      void contentWrapper.offsetWidth;
+      contentWrapper.classList.add('fade-transition');
+    }
+    
+    // update text fields
+    duaArabicElem.textContent = dua.arabic;
+    duaTranslationElem.textContent = dua.translation;
+    duaReferenceElem.textContent = dua.reference;
+    
+    // update counter display: "Dua X of Y"
+    duaCounterElem.innerHTML = `🤲 Dua ${index+1} of ${totalDuas}`;
+    
+    // store current index globally
+    currentIndex = index;
+  }
+  
+  // Random selection but different from current index (avoids repeating same dua back-to-back)
+  function getRandomDifferentIndex(prevIdx) {
+    if (totalDuas === 1) return 0;   // only one dua, fine
+    let newIdx;
+    do {
+      newIdx = Math.floor(Math.random() * totalDuas);
+    } while (newIdx === prevIdx);
+    return newIdx;
+  }
+  
+  // Show a brand new dua (random, different from current)
+  function showRandomNewDua() {
+    const newIndex = getRandomDifferentIndex(currentIndex);
+    updateDuaByIndex(newIndex);
+  }
+  
+  // Initial load: pick a random dua (different from -1, just set first random)
+  function initRandomDua() {
+    const initialRandom = Math.floor(Math.random() * totalDuas);
+    updateDuaByIndex(initialRandom);
+  }
+  
+  // event listener for button
+  nextBtn.addEventListener('click', () => {
+    showRandomNewDua();
+  });
+  
+  // Start the app: show a Dua on page load
+  initRandomDua();
+  
+  // Optional: small micro interaction for active button feedback
+  nextBtn.addEventListener('mousedown', (e) => {
+    e.currentTarget.style.transform = 'scale(0.97)';
+  });
+  nextBtn.addEventListener('mouseup', (e) => {
+    e.currentTarget.style.transform = '';
+  });
+  nextBtn.addEventListener('mouseleave', (e) => {
+    e.currentTarget.style.transform = '';
+  });
+</script>
+</body>
+</html>
